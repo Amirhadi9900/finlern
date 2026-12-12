@@ -216,7 +216,7 @@ export default function OurStory() {
                 </div>
                 
                 {/* Title */}
-                <h2 className="text-4xl md:text-6xl font-light text-gray-900 mb-8 tracking-tight leading-[0.9]">
+                <h2 className="text-[1.75rem] md:text-[2.125rem] lg:text-[2.75rem] font-light text-gray-900 mb-8 tracking-tight leading-[0.9]">
                   Our <span className="font-bold bg-gradient-to-r from-aurora-blue via-aurora-purple to-aurora-blue bg-clip-text text-transparent">Beginning</span>
                 </h2>
                 
@@ -331,7 +331,7 @@ export default function OurStory() {
         <div className="container mx-auto px-4 md:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl mx-auto text-center mb-16">
             <h2 
-              className="text-3xl md:text-4xl font-bold text-gray-900 mb-4"
+              className="text-[1.75rem] md:text-[2.125rem] font-bold text-gray-900 mb-4"
               data-aos="fade-up" 
               data-aos-delay="100"
             >
@@ -424,7 +424,7 @@ export default function OurStory() {
         <div className="container mx-auto px-4 md:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-16">
             <h2 
-              className="text-3xl md:text-4xl font-bold text-gray-900 mb-4"
+              className="text-[1.75rem] md:text-[2.125rem] font-bold text-gray-900 mb-4"
               data-aos="fade-up" 
               data-aos-delay="100"
             >
@@ -1040,7 +1040,7 @@ export default function OurStory() {
           {/* Section Header - SPECTACULAR */}
           <div className="text-center mb-16">
             <h2 
-              className="spectacular-title text-4xl md:text-6xl font-bold text-slate-900 mb-6"
+              className="spectacular-title text-[1.75rem] md:text-[2.125rem] lg:text-[2.75rem] font-bold text-slate-900 mb-6"
               data-aos="fade-up" 
               data-aos-delay="100"
             >

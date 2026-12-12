@@ -317,7 +317,7 @@ export default function Home() {
           {/* Section Header */}
           <div className="text-center mb-16">
             <h2 
-              className="text-3xl md:text-4xl lg:text-5xl font-bold mb-8 text-white"
+              className="text-[1.75rem] md:text-[2.125rem] lg:text-[2.75rem] font-bold mb-8 text-white"
               data-aos="fade-up" 
               data-aos-duration="800"
               data-aos-delay="100"
@@ -621,7 +621,7 @@ export default function Home() {
           {/* Enhanced Header */}
           <div className="text-center mb-20">
             <h2 
-              className="text-3xl md:text-4xl lg:text-5xl font-bold mb-8 text-gray-900"
+              className="text-[1.75rem] md:text-[2.125rem] lg:text-[2.75rem] font-bold mb-8 text-gray-900"
               data-aos="fade-up" 
               data-aos-duration="800"
             >
@@ -804,7 +804,7 @@ export default function Home() {
               <div className="p-8 md:p-12">
                 {/* Header Section */}
                 <div className="text-center mb-12" data-aos="fade-up" data-aos-duration="800">
-                  <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 text-gray-900">
+                  <h2 className="text-[1.75rem] md:text-[2.125rem] lg:text-[2.75rem] font-bold mb-6 text-gray-900">
                     Ready to <span className="text-transparent bg-clip-text bg-gradient-to-r from-aurora-blue to-aurora-green">learn something new?</span>
                   </h2>
                   <div className="w-24 h-1 bg-gradient-to-r from-aurora-blue to-aurora-green mx-auto rounded-full mb-6"></div>

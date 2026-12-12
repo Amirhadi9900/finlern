@@ -260,7 +260,7 @@ export default function Contact() {
         <div className="container mx-auto px-4 md:px-6 lg:px-8 relative z-10">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-16" data-aos="fade-up" data-aos-duration="800">
-              <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-4 bg-clip-text text-transparent bg-gradient-to-r from-aurora-blue to-aurora-purple">Get in Touch</h2>
+              <h2 className="text-[1.75rem] md:text-[2.75rem] font-bold text-gray-900 mb-4 bg-clip-text text-transparent bg-gradient-to-r from-aurora-blue to-aurora-purple">Get in Touch</h2>
               <div className="w-24 h-1.5 bg-gradient-to-r from-aurora-blue to-aurora-purple mx-auto rounded-full mb-6"></div>
               <p className="text-lg text-gray-700 max-w-3xl mx-auto leading-relaxed">
                 We'd love to hear from you! Whether you have questions about our language courses, need relocation assistance, want to discuss hiring international talent, or just want to say hello.
@@ -620,7 +620,7 @@ export default function Contact() {
         <div className="container mx-auto px-4 md:px-6 lg:px-8 relative z-10">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-16" data-aos="fade-up" data-aos-duration="800">
-              <h2 className="text-3xl md:text-5xl font-bold text-white mb-6 tracking-tight">Frequently Asked Questions</h2>
+              <h2 className="text-[1.75rem] md:text-[2.75rem] font-bold text-white mb-6 tracking-tight">Frequently Asked Questions</h2>
               <div className="w-24 h-1.5 bg-gradient-to-r from-aurora-blue to-aurora-purple mx-auto rounded-full mb-6"></div>
               <p className="text-lg text-white/90 leading-relaxed">
                 Have questions? Find quick answers to common inquiries about our services.

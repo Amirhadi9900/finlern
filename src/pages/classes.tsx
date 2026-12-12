@@ -177,7 +177,7 @@ export default function Classes() {
           {/* Enhanced Header */}
           <div className="text-center mb-20">
             <h2 
-              className="text-3xl md:text-5xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-aurora-blue via-aurora-purple to-aurora-green"
+              className="text-[1.75rem] md:text-[2.75rem] font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-aurora-blue via-aurora-purple to-aurora-green"
               data-aos="fade-up" 
               data-aos-duration="800"
             >
@@ -957,7 +957,7 @@ export default function Classes() {
         <div className="container mx-auto px-4 md:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-16">
             <h2 
-              className="text-3xl md:text-5xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-aurora-blue via-aurora-purple to-aurora-green"
+              className="text-[1.75rem] md:text-[2.75rem] font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-aurora-blue via-aurora-purple to-aurora-green"
               data-aos="fade-up" 
               data-aos-duration="800"
             >
@@ -1157,7 +1157,7 @@ export default function Classes() {
         <div className="container mx-auto px-4 md:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-16">
             <h2 
-              className="text-3xl md:text-5xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-aurora-blue via-aurora-purple to-aurora-green"
+              className="text-[1.75rem] md:text-[2.75rem] font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-aurora-blue via-aurora-purple to-aurora-green"
               data-aos="fade-up" 
               data-aos-duration="800" 
             >
@@ -1281,7 +1281,7 @@ export default function Classes() {
               <div className="p-8 md:p-12">
                 {/* Header Section */}
                 <div className="text-center mb-12" data-aos="fade-up" data-aos-duration="800">
-                  <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 text-gray-900">
+                  <h2 className="text-[1.75rem] md:text-[2.125rem] lg:text-[2.75rem] font-bold mb-6 text-gray-900">
                     Ready to <span className="text-transparent bg-clip-text bg-gradient-to-r from-aurora-blue to-aurora-green">Master Finnish?</span>
                   </h2>
                   <div className="w-24 h-1 bg-gradient-to-r from-aurora-blue to-aurora-green mx-auto rounded-full mb-6"></div>

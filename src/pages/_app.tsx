@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react'
 import '@/styles/globals.css'
 import type { AppProps } from 'next/app'
+import Head from 'next/head'
 import { Fraunces } from 'next/font/google'
 import localFont from 'next/font/local'
 import { useRouter } from 'next/router'
@@ -56,6 +57,9 @@ export default function App({ Component, pageProps }: AppProps) {
 
   return (
     <>
+      <Head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+      </Head>
       <div className={`${satoshi.variable} ${fraunces.variable} font-sans`}>
         <Component {...pageProps} />
       </div>

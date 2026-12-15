@@ -112,7 +112,7 @@ export default function OurStory() {
   ];
 
   const teamButtonClasses =
-    "mt-6 px-4 py-2.5 bg-gradient-to-r from-aurora-blue to-aurora-purple text-white rounded-lg shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 group";
+    "interactive-control mt-6 px-4 py-2.5 bg-gradient-to-r from-aurora-blue to-aurora-purple text-white rounded-lg shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 group";
 
   // Function to open a team member's popup
   const openTeamMemberPopup = (memberId: string) => {
@@ -186,7 +186,7 @@ export default function OurStory() {
             >
               <button 
                 onClick={scrollToBeginning}
-                className="px-8 py-3 bg-white text-aurora-blue rounded-full font-medium shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex items-center"
+                className="interactive-control px-8 py-3 bg-white text-aurora-blue rounded-full font-medium shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex items-center"
               >
                 <span>Read Our Story</span>
                 <svg className="ml-2 w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">

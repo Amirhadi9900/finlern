@@ -18,7 +18,14 @@ export const organizationSchema: StructuredData = {
   slogan: 'Empowering integration through education and culture',
   knowsLanguage: ['English', 'Finnish', 'Kurdish', 'Persian'],
   url: SITE_URL,
-  logo: `${SITE_URL}/images/finlern-logo-512.png`,
+  logo: {
+    '@type': 'ImageObject',
+    url: `${SITE_URL}/images/finlern-logo-512.png`,
+    contentUrl: `${SITE_URL}/images/finlern-logo-512.png`,
+    width: 512,
+    height: 512,
+    caption: 'Finlern logo',
+  },
   description:
     'Relocation support for international students and professionals in Finland — accommodation, residency and Kela paperwork — plus Finnish and English language courses and violin lessons.',
   address: {

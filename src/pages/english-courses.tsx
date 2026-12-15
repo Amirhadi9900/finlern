@@ -191,7 +191,7 @@ const EnglishCourses: React.FC = () => {
               <div className="flex flex-col sm:flex-row gap-6" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
                 <button 
                   onClick={scrollToUpcomingCourses} 
-                  className="group relative overflow-hidden px-8 py-4 bg-white text-aurora-blue rounded-2xl font-semibold shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105 hover:-rotate-1 flex items-center justify-center"
+                  className="interactive-control group relative overflow-hidden px-8 py-4 bg-white text-aurora-blue rounded-2xl font-semibold shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105 hover:-rotate-1 flex items-center justify-center"
                 >
                   <span className="relative z-10 flex items-center">
                     <svg className="w-5 h-5 mr-3 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -206,7 +206,7 @@ const EnglishCourses: React.FC = () => {
 
                 <button 
                   onClick={() => handleRegisterClick("English Language - General Inquiry")} 
-                  className="group relative overflow-hidden px-8 py-4 bg-transparent border-2 border-white text-white rounded-2xl font-semibold hover:bg-white hover:text-aurora-blue transition-all duration-300 hover:scale-105 hover:rotate-1 flex items-center justify-center"
+                  className="interactive-control group relative overflow-hidden px-8 py-4 bg-transparent border-2 border-white text-white rounded-2xl font-semibold hover:bg-white hover:text-aurora-blue transition-all duration-300 hover:scale-105 hover:rotate-1 flex items-center justify-center"
                 >
                   <span className="relative z-10 flex items-center">
                     <svg className="w-5 h-5 mr-3 group-hover:rotate-12 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -373,7 +373,7 @@ const EnglishCourses: React.FC = () => {
                   </div>
                   
                   <div className="mt-auto pt-4">
-                  <button onClick={() => handleRegisterClick("Business English Course")} className="inline-flex items-center justify-center px-5 py-3 bg-gradient-to-r from-aurora-blue to-aurora-green text-white rounded-lg font-medium transition-all duration-300 hover:shadow-lg hover:shadow-aurora-blue/30 w-full transform hover:scale-[1.02]">
+                  <button type="button" onClick={() => handleRegisterClick("Business English Course")} className="interactive-control inline-flex items-center justify-center px-5 py-3 bg-gradient-to-r from-aurora-blue to-aurora-green text-white rounded-lg font-medium transition-all duration-300 hover:shadow-lg hover:shadow-aurora-blue/30 w-full transform hover:scale-[1.02]">
                     Register Now
                     <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -486,7 +486,7 @@ const EnglishCourses: React.FC = () => {
                   </div>
                   
                   <div className="mt-auto pt-4">
-                  <button onClick={() => handleRegisterClick("Conversation Skills Course")} className="inline-flex items-center justify-center px-5 py-3 bg-gradient-to-r from-aurora-green to-aurora-blue text-white rounded-lg font-medium transition-all duration-300 hover:shadow-lg hover:shadow-aurora-green/30 w-full transform hover:scale-[1.02]">
+                  <button type="button" onClick={() => handleRegisterClick("Conversation Skills Course")} className="interactive-control inline-flex items-center justify-center px-5 py-3 bg-gradient-to-r from-aurora-green to-aurora-blue text-white rounded-lg font-medium transition-all duration-300 hover:shadow-lg hover:shadow-aurora-green/30 w-full transform hover:scale-[1.02]">
                     Register Now
                     <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -595,7 +595,7 @@ const EnglishCourses: React.FC = () => {
                   </div>
                   
                   <div className="mt-auto pt-4">
-                  <button onClick={() => handleRegisterClick("Academic Writing Course")} className="inline-flex items-center justify-center px-5 py-3 bg-gradient-to-r from-aurora-purple to-aurora-blue text-white rounded-lg font-medium transition-all duration-300 hover:shadow-lg hover:shadow-aurora-purple/30 w-full transform hover:scale-[1.02]">
+                  <button type="button" onClick={() => handleRegisterClick("Academic Writing Course")} className="interactive-control inline-flex items-center justify-center px-5 py-3 bg-gradient-to-r from-aurora-purple to-aurora-blue text-white rounded-lg font-medium transition-all duration-300 hover:shadow-lg hover:shadow-aurora-purple/30 w-full transform hover:scale-[1.02]">
                     Register Now
                     <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -983,7 +983,7 @@ const EnglishCourses: React.FC = () => {
             )}
             
             <div className="mt-12 text-center" data-aos="fade-up" data-aos-delay="200" data-aos-duration="800">
-              <button onClick={() => handleRegisterClick("English Language - Group Course Inquiry")} className="inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-aurora-green to-aurora-blue text-white rounded-xl font-medium transition-all duration-300 hover:shadow-lg hover:shadow-aurora-green/20 transform hover:scale-105">
+              <button type="button" onClick={() => handleRegisterClick("English Language - Group Course Inquiry")} className="interactive-control inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-aurora-green to-aurora-blue text-white rounded-xl font-medium transition-all duration-300 hover:shadow-lg hover:shadow-aurora-green/20 transform hover:scale-105">
                 Inquire About Group Courses
                 <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -1184,7 +1184,7 @@ const EnglishCourses: React.FC = () => {
             {/* Enhanced CTA Button */}
             <div className="text-center" data-aos="fade-up" data-aos-delay="500" data-aos-duration="800">
               <div className="inline-block">
-                <button onClick={() => handleRegisterClick("English Language - Method Inquiry")} className="inline-flex items-center justify-center px-10 py-5 bg-gradient-to-r from-aurora-blue to-aurora-green text-white rounded-2xl font-medium text-lg transition-all duration-300 hover:shadow-lg hover:shadow-aurora-blue/30 transform hover:scale-105 group">
+                <button type="button" onClick={() => handleRegisterClick("English Language - Method Inquiry")} className="interactive-control inline-flex items-center justify-center px-10 py-5 bg-gradient-to-r from-aurora-blue to-aurora-green text-white rounded-2xl font-medium text-lg transition-all duration-300 hover:shadow-lg hover:shadow-aurora-blue/30 transform hover:scale-105 group">
                   <svg className="w-6 h-6 mr-3 group-hover:rotate-12 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
                   </svg>
@@ -1342,13 +1342,13 @@ const EnglishCourses: React.FC = () => {
                 {/* Action Buttons */}
                 <div className="text-center" data-aos="fade-up" data-aos-delay="400" data-aos-duration="800">
                   <div className="flex flex-col sm:flex-row justify-center gap-4">
-                    <button onClick={() => handleRegisterClick("English Language - CTA Inquiry")} className="inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-aurora-blue to-aurora-green text-white rounded-xl font-medium transition-all duration-300 hover:shadow-lg hover:shadow-aurora-blue/30 transform hover:scale-105 group">
+                    <button type="button" onClick={() => handleRegisterClick("English Language - CTA Inquiry")} className="interactive-control inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-aurora-blue to-aurora-green text-white rounded-xl font-medium transition-all duration-300 hover:shadow-lg hover:shadow-aurora-blue/30 transform hover:scale-105 group">
                       <svg className="w-5 h-5 mr-2 group-hover:rotate-12 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                       </svg>
                       Register for English Courses
                     </button>
-                    <button onClick={scrollToUpcomingCourses} className="inline-flex items-center justify-center px-8 py-4 bg-white border-2 border-aurora-blue text-aurora-blue rounded-xl font-medium transition-all duration-300 hover:bg-aurora-blue/5 hover:shadow-lg transform hover:scale-105 group">
+                    <button type="button" onClick={scrollToUpcomingCourses} className="interactive-control inline-flex items-center justify-center px-8 py-4 bg-white border-2 border-aurora-blue text-aurora-blue rounded-xl font-medium transition-all duration-300 hover:bg-aurora-blue/5 hover:shadow-lg transform hover:scale-105 group">
                       <svg className="w-5 h-5 mr-2 group-hover:-translate-y-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                       </svg>

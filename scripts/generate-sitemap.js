@@ -47,11 +47,6 @@ async function generateSitemap() {
     caption:
       'Finlern — Finnish and English language courses, violin lessons and relocation support in Finland.',
   };
-  const PAGE_IMAGES = {
-    [HOME_URL]: [LOGO_IMAGE],
-    [`${WEBSITE_URL}/contact/`]: [LOGO_IMAGE],
-  };
-
   const pages = pagePaths
     .map((page) => path.relative(PAGES_DIR, page).split(path.sep).join('/'))
     .filter((rel) => !EXCLUDED.test(rel))
@@ -80,7 +75,7 @@ async function generateSitemap() {
             url === HOME_URL ? 'weekly' : 'monthly'
           }</changefreq>
           <priority>${url === HOME_URL ? '1.0' : '0.8'}</priority>
-          ${(PAGE_IMAGES[url] || [])
+          ${[LOGO_IMAGE]
             .map(
               (img) => `
           <image:image>

@@ -7,8 +7,9 @@ export default function Document() {
     <Html lang="en" data-scroll-behavior="smooth">
       <Head>
         <meta charSet="utf-8" />
-        <link rel="icon" href="/favicon.ico" type="image/x-icon" />
-        <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+        <link rel="icon" type="image/png" sizes="512x512" href="/images/finlern-logo-512.png" />
+        <link rel="shortcut icon" type="image/png" href="/images/finlern-logo-512.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-precomposed.png" />
         {/* Turnstile is fetched from here on every enrolment form; warming the
             connection removes a DNS and TLS round trip before the widget shows. */}
         <link rel="preconnect" href="https://challenges.cloudflare.com" />

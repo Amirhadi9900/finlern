@@ -461,7 +461,7 @@ const EnrollmentForm: React.FC<EnrollmentFormProps> = ({ isOpen, onClose, course
             </label>
           <button
             type="submit"
-              className="group relative overflow-hidden w-full py-4 px-6 rounded-2xl text-lg font-semibold text-white bg-gradient-to-r from-aurora-green to-aurora-blue shadow-[0_15px_45px_rgba(79,70,229,0.3)] transition-all duration-300 flex items-center justify-center gap-3 disabled:opacity-70 disabled:cursor-not-allowed hover:-translate-y-0.5 hover:shadow-[0_25px_70px_rgba(79,70,229,0.35)]"
+              className="interactive-control group relative overflow-hidden w-full py-4 px-6 rounded-2xl text-lg font-semibold text-white bg-gradient-to-r from-aurora-green to-aurora-blue shadow-[0_15px_45px_rgba(79,70,229,0.3)] transition-all duration-300 flex items-center justify-center gap-3 disabled:opacity-70 disabled:cursor-not-allowed hover:-translate-y-0.5 hover:shadow-[0_25px_70px_rgba(79,70,229,0.35)]"
             disabled={submitStatus === 'loading'}
           >
               <span className="pointer-events-none absolute inset-0 translate-y-full group-hover:translate-y-0 opacity-0 group-hover:opacity-100 bg-white/15 blur-sm transition-all duration-300"></span>

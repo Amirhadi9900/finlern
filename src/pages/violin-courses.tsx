@@ -185,7 +185,7 @@ const ViolinCourses: React.FC = () => {
               <div className="flex flex-col sm:flex-row gap-6" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
                 <button 
                   onClick={scrollToUpcomingCourses} 
-                  className="group relative overflow-hidden px-8 py-4 bg-white text-aurora-purple rounded-2xl font-semibold shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105 hover:-rotate-1 flex items-center justify-center"
+                  className="interactive-control group relative overflow-hidden px-8 py-4 bg-white text-aurora-purple rounded-2xl font-semibold shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105 hover:-rotate-1 flex items-center justify-center"
                 >
                   <span className="relative z-10 flex items-center">
                     <svg className="w-5 h-5 mr-3 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -199,7 +199,7 @@ const ViolinCourses: React.FC = () => {
 
                 <button
                   onClick={() => handleRegisterClick("Violin Course - General Inquiry")}
-                  className="group relative overflow-hidden px-8 py-4 bg-transparent border-2 border-white text-white rounded-2xl font-semibold hover:bg-white hover:text-aurora-purple transition-all duration-300 hover:scale-105 hover:rotate-1 flex items-center justify-center"
+                  className="interactive-control group relative overflow-hidden px-8 py-4 bg-transparent border-2 border-white text-white rounded-2xl font-semibold hover:bg-white hover:text-aurora-purple transition-all duration-300 hover:scale-105 hover:rotate-1 flex items-center justify-center"
                 >
                   <span className="relative z-10 flex items-center">
                     <svg className="w-5 h-5 mr-3 group-hover:rotate-12 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -389,7 +389,7 @@ const ViolinCourses: React.FC = () => {
                   </div>
                   
                   <div className="mt-auto pt-4">
-                  <button onClick={() => handleRegisterClick("Beginner Violin Course")} className="inline-flex items-center justify-center px-5 py-3 bg-gradient-to-r from-aurora-purple to-aurora-blue text-white rounded-lg font-medium transition-all duration-300 hover:shadow-lg hover:shadow-aurora-purple/30 w-full transform hover:scale-[1.02]">
+                  <button type="button" onClick={() => handleRegisterClick("Beginner Violin Course")} className="interactive-control inline-flex items-center justify-center px-5 py-3 bg-gradient-to-r from-aurora-purple to-aurora-blue text-white rounded-lg font-medium transition-all duration-300 hover:shadow-lg hover:shadow-aurora-purple/30 w-full transform hover:scale-[1.02]">
                     Register Now
                     <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -502,7 +502,7 @@ const ViolinCourses: React.FC = () => {
                   </div>
                   
                   <div className="mt-auto pt-4">
-                  <button onClick={() => handleRegisterClick("Intermediate Violin Course")} className="inline-flex items-center justify-center px-5 py-3 bg-gradient-to-r from-aurora-blue to-aurora-purple text-white rounded-lg font-medium transition-all duration-300 hover:shadow-lg hover:shadow-aurora-blue/30 w-full transform hover:scale-[1.02]">
+                  <button type="button" onClick={() => handleRegisterClick("Intermediate Violin Course")} className="interactive-control inline-flex items-center justify-center px-5 py-3 bg-gradient-to-r from-aurora-blue to-aurora-purple text-white rounded-lg font-medium transition-all duration-300 hover:shadow-lg hover:shadow-aurora-blue/30 w-full transform hover:scale-[1.02]">
                     Register Now
                     <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -612,7 +612,7 @@ const ViolinCourses: React.FC = () => {
                   </div>
                   
                   <div className="mt-auto pt-4">
-                  <button onClick={() => handleRegisterClick("Advanced Violin Course")} className="inline-flex items-center justify-center px-5 py-3 bg-gradient-to-r from-aurora-green to-aurora-blue text-white rounded-lg font-medium transition-all duration-300 hover:shadow-lg hover:shadow-aurora-green/30 w-full transform hover:scale-[1.02]">
+                  <button type="button" onClick={() => handleRegisterClick("Advanced Violin Course")} className="interactive-control inline-flex items-center justify-center px-5 py-3 bg-gradient-to-r from-aurora-green to-aurora-blue text-white rounded-lg font-medium transition-all duration-300 hover:shadow-lg hover:shadow-aurora-green/30 w-full transform hover:scale-[1.02]">
                     Register Now
                     <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -634,7 +634,7 @@ const ViolinCourses: React.FC = () => {
               <div className="text-center md:text-left">
                 <h3 className="text-xl font-bold text-gray-900 mb-2">Not Sure Which Course Is Right For You?</h3>
                 <p className="text-gray-700 mb-4">We offer free consultation to help you choose the perfect violin course based on your experience level, goals, and schedule.</p>
-                <button onClick={() => handleRegisterClick("Violin Course - Consultation")} className="inline-flex items-center justify-center px-5 py-2 bg-gradient-to-r from-aurora-purple to-aurora-blue text-white rounded-lg font-medium transition-all duration-300 hover:shadow-lg hover:shadow-aurora-purple/30 transform hover:scale-[1.02]">
+                <button type="button" onClick={() => handleRegisterClick("Violin Course - Consultation")} className="interactive-control inline-flex items-center justify-center px-5 py-2 bg-gradient-to-r from-aurora-purple to-aurora-blue text-white rounded-lg font-medium transition-all duration-300 hover:shadow-lg hover:shadow-aurora-purple/30 transform hover:scale-[1.02]">
                   Get Free Consultation
                   <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -987,7 +987,7 @@ const ViolinCourses: React.FC = () => {
                       </svg>
                       Contact Us Today
                     </a>
-                    <button onClick={scrollToUpcomingCourses} className="inline-flex items-center justify-center px-8 py-4 bg-white border-2 border-aurora-purple text-aurora-purple rounded-xl font-medium transition-all duration-300 hover:bg-aurora-purple/5 hover:shadow-lg transform hover:scale-105 group">
+                    <button type="button" onClick={scrollToUpcomingCourses} className="interactive-control inline-flex items-center justify-center px-8 py-4 bg-white border-2 border-aurora-purple text-aurora-purple rounded-xl font-medium transition-all duration-300 hover:bg-aurora-purple/5 hover:shadow-lg transform hover:scale-105 group">
                       <svg className="w-5 h-5 mr-2 group-hover:-translate-y-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                       </svg>

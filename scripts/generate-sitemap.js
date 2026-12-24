@@ -1,9 +1,25 @@
 const fs = require('fs');
 const path = require('path');
 const prettier = require('prettier');
+const { execSync } = require('child_process');
+
+// Date the page's own source last changed, not the build date. Stamping every
+// URL with "today" on every deploy teaches Google to ignore lastmod. If git is
+// unavailable (a shallow clone during a Vercel build) the tag is omitted.
+function lastModified(relPagePath) {
+  try {
+    const stamp = execSync(`git log -1 --format=%cs -- "src/pages/${relPagePath}"`, {
+      encoding: 'utf8',
+      cwd: process.cwd(),
+    }).trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(stamp) ? stamp : null;
+  } catch (err) {
+    return null;
+  }
+}
 
 // Your site URL
-const WEBSITE_URL = 'https://finlern.com';
+const WEBSITE_URL = 'https://finlern.vercel.app';
 const PAGES_DIR = path.join(process.cwd(), 'src/pages');
 
 async function generateSitemap() {
@@ -12,43 +28,68 @@ async function generateSitemap() {
   // Get all .tsx and .jsx files from the pages directory
   const pagePaths = getAllPages(PAGES_DIR);
   
-  // Filter out pages that shouldn't be in sitemap
+  // Build URLs from paths relative to the pages dir, normalised to forward
+  // slashes so the output is identical on Windows and Linux.
+  const EXCLUDED = /(^|\/)(_app|_document|_error|404|500)(\.(tsx|jsx))?$|(^|\/)api\//;
+
+  // These pages carry noindex, so listing them in the sitemap would contradict
+  // the robots directive.
+  const NOINDEX_PAGES = ['terms', 'cookies', 'privacy-policy'];
+
+  const HOME_URL = `${WEBSITE_URL}/`;
+
+  // Every <img> on the site is an /_next/image rendition, so the clean logo URL
+  // never appears in the HTML. The image sitemap is where Google is told the
+  // stable, full-size identity of the brand mark.
+  const LOGO_IMAGE = {
+    loc: `${WEBSITE_URL}/images/finlern-mark.png`,
+    title: 'Finlern logo',
+    caption:
+      'Finlern — Finnish and English language courses, violin lessons and relocation support in Finland.',
+  };
+  const PAGE_IMAGES = {
+    [HOME_URL]: [LOGO_IMAGE],
+    [`${WEBSITE_URL}/contact/`]: [LOGO_IMAGE],
+  };
+
   const pages = pagePaths
-    .filter(page => {
-      // Filter out pages that shouldn't be in the sitemap
-      return !(
-        page.includes('_app') ||
-        page.includes('_document') ||
-        page.includes('api/') ||
-        page.includes('404') ||
-        page.includes('500')
-      );
-    })
-    .map(page => {
-      // Convert file paths to URLs
-      const path = page
-        .replace(PAGES_DIR, '')
+    .map((page) => path.relative(PAGES_DIR, page).split(path.sep).join('/'))
+    .filter((rel) => !EXCLUDED.test(rel))
+    .filter((rel) => !NOINDEX_PAGES.includes(rel.replace(/\.(tsx|jsx)$/, '')))
+    .map((rel) => {
+      const route = rel
         .replace(/\.(tsx|jsx)$/, '')
-        .replace(/\/index$/, '/')
-        .replace(/\[([^\]]+)\]/g, 'param'); // Replace dynamic routes with placeholders
-      
-      return `${WEBSITE_URL}${path}`;
-    });
+        .replace(/(^|\/)index$/, '')
+        .replace(/\[([^\]]+)\]/g, 'param');
+      // trailingSlash is enabled, so every canonical URL ends with a slash.
+      return { url: `${WEBSITE_URL}${route ? `/${route}` : ''}/`, lastmod: lastModified(rel) };
+    })
+    .sort((a, b) => a.url.localeCompare(b.url));
 
   // Create sitemap XML
   const sitemap = `
     <?xml version="1.0" encoding="UTF-8"?>
-    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
       ${pages
         .map(
-          (url) => `
+          ({ url, lastmod }) => `
         <url>
           <loc>${url}</loc>
-          <lastmod>${new Date().toISOString()}</lastmod>
+          ${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}
           <changefreq>${
-            url === WEBSITE_URL ? 'weekly' : 'monthly'
+            url === HOME_URL ? 'weekly' : 'monthly'
           }</changefreq>
-          <priority>${url === WEBSITE_URL ? '1.0' : '0.8'}</priority>
+          <priority>${url === HOME_URL ? '1.0' : '0.8'}</priority>
+          ${(PAGE_IMAGES[url] || [])
+            .map(
+              (img) => `
+          <image:image>
+            <image:loc>${img.loc}</image:loc>
+            <image:title>${img.title}</image:title>
+            <image:caption>${img.caption}</image:caption>
+          </image:image>`
+            )
+            .join('')}
         </url>
       `
         )

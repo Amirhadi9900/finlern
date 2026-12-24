@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react'
 import '@/styles/globals.css'
 import type { AppProps } from 'next/app'
+import Head from 'next/head'
 import { Fraunces } from 'next/font/google'
 import localFont from 'next/font/local'
 import { useRouter } from 'next/router'
@@ -45,17 +46,6 @@ export default function App({ Component, pageProps }: AppProps) {
     const handleRouteChange = () => {
       // Scroll to top on page change
       window.scrollTo(0, 0);
-
-      // Add animation classes to page elements on navigation
-      setTimeout(() => {
-        const fadeElements = document.querySelectorAll('.fade-in');
-        fadeElements.forEach(el => {
-          el.classList.remove('appear');
-          setTimeout(() => {
-            el.classList.add('appear');
-          }, 100);
-        });
-      }, 100);
     };
 
     router.events.on('routeChangeComplete', handleRouteChange);
@@ -67,6 +57,9 @@ export default function App({ Component, pageProps }: AppProps) {
 
   return (
     <>
+      <Head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+      </Head>
       <div className={`${satoshi.variable} ${fraunces.variable} font-sans`}>
         <Component {...pageProps} />
       </div>

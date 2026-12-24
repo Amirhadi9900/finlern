@@ -1,5 +1,3 @@
-'use client'
-
 import React, { useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -80,10 +78,11 @@ const Header: React.FC = () => {
               {/* Logo Image */}
               <div className="relative overflow-hidden rounded-xl">
                 <Image
-                  src="/images/finlern.png"
+                  src="/images/finlern-mark.png"
                   alt="Finlern Logo"
-                  width={140}
-                  height={49}
+                  width={512}
+                  height={512}
+                  sizes="48px"
                   className={`w-auto transition-all duration-500 ease-out group-hover:scale-105 ${
                     isScrolled ? 'h-10 sm:h-11' : 'h-11 sm:h-12'
                   }`}
@@ -121,6 +120,8 @@ const Header: React.FC = () => {
                     : 'bg-amber-50/10 hover:bg-amber-50/20'
               }`}
               aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-menu"
             >
               <div className="w-5 h-4 relative flex flex-col justify-between">
                 {/* Hamburger lines that animate to X */}
@@ -157,12 +158,15 @@ const Header: React.FC = () => {
         </div>
       </header>
 
-      {/* Mobile Menu Overlay */}
+      {/* Mobile Menu Overlay — `invisible` (not just opacity-0) keeps the closed
+          menu out of the tab order and the accessibility tree on every page. */}
       <div
+        id="mobile-menu"
+        aria-hidden={!isMobileMenuOpen}
         className={`fixed inset-0 z-40 lg:hidden transition-all duration-500 ${
           isMobileMenuOpen
-            ? 'opacity-100 pointer-events-auto'
-            : 'opacity-0 pointer-events-none'
+            ? 'visible opacity-100 pointer-events-auto'
+            : 'invisible opacity-0 pointer-events-none'
         }`}
       >
         {/* Backdrop */}
@@ -187,7 +191,7 @@ const Header: React.FC = () => {
           }`}
         >
           {/* Navigation Links */}
-          <nav className="flex flex-col items-center gap-2 w-full max-w-sm">
+          <nav aria-label="Mobile menu" className="flex flex-col items-center gap-2 w-full max-w-sm">
             {NAV_LINKS.map((link, index) => {
               const isActive = isLinkActive(link.href)
               return (
@@ -267,7 +271,7 @@ const Header: React.FC = () => {
 
           {/* Contact info */}
           <p className="mt-6 text-white/30 text-sm">
-            info@finlern.fi • +358 41 756 7339
+            info@finlern.fi • +358 44 975 6713
           </p>
         </div>
       </div>

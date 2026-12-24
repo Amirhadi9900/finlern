@@ -2,10 +2,13 @@
 User-agent: *
 Allow: /
 
+# Server endpoints are not pages; keep crawlers out of them.
+Disallow: /api/
+
 # Disallow development/staging environments (if needed)
 # User-agent: *
 # Disallow: /dev/
 # Disallow: /staging/
 
 # Sitemap location
-Sitemap: https://finlern.com/sitemap.xml 
+Sitemap: https://finlern.vercel.app/sitemap.xml 

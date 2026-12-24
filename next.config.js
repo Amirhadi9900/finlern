@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  distDir: process.env.NEXT_DIST_DIR || '.next',
   // A stray lockfile in the user home dir makes Next infer the workspace root
   // there; pin it to this project so serverless tracing matches Vercel.
   outputFileTracingRoot: __dirname,
@@ -64,6 +65,17 @@ const nextConfig = {
   // Custom headers for security and SEO
   async headers() {
     return [
+      {
+        source: '/api/:path*',
+        headers: [
+          // Belt to robots.txt's Disallow: /api/ — endpoints are not pages and
+          // must never reach the index.
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow'
+          }
+        ],
+      },
       {
         source: '/(.*)',
         headers: [

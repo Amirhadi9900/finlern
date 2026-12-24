@@ -2,58 +2,28 @@ import React, { useEffect, useState, useRef } from 'react'
 import Image from 'next/image'
 import Layout from '../components/layout/Layout'
 import SEO from '@/components/SEO'
+import { breadcrumbs, ORG_ID, providerRef, relocationServiceSchema } from '@/utils/structuredData'
 
 const storyKeywords = [
-  'Finnish life partner',
-  'Finnish cultural integration',
-  'Relocation partner in Finland',
-  'Complete integration support',
-  'Workplace etiquette Finland',
-  'Professional networking Finland',
-  'Finnish relocation service',
-  'Consulting services in Finland',
+  'Finlern Oy',
+  'Relocation company Finland',
+  'International student support Finland',
+  'Integration services Finland',
+  'Relocation consultant Tampere',
+  'Settling in Finland for families',
+  'Language school Valkeakoski',
+  'Finnish residence permit help',
 ]
 
-const storyServiceSchema = {
+const storyAboutPageSchema = {
   '@context': 'https://schema.org',
-  '@type': 'Service',
-  name: 'Finlern Relocation & Integration Partner',
-  serviceType: [
-    'Finnish language mastery',
-    'Relocation consulting',
-    'Cultural immersion programs',
-    'Workplace etiquette coaching',
-  ],
-  provider: {
-    '@type': 'Organization',
-    name: 'Finlern',
-    url: 'https://finlern.vercel.app/',
-  },
-  areaServed: {
-    '@type': 'Country',
-    name: 'Finland',
-  },
-  hasOfferCatalog: {
-    '@type': 'OfferCatalog',
-    name: 'Complete Integration Support',
-    itemListElement: [
-      {
-        '@type': 'Offer',
-        name: 'Accommodation & Housing',
-        description: 'Guided housing search and onboarding services for newcomers.',
-      },
-      {
-        '@type': 'Offer',
-        name: 'School Enrollment Support',
-        description: 'Advisory services for selecting and registering children in Finnish schools.',
-      },
-      {
-        '@type': 'Offer',
-        name: 'Working Life Guidance',
-        description: 'Career mentoring, networking, and professional Finnish language training.',
-      },
-    ],
-  },
+  '@type': 'AboutPage',
+  url: 'https://finlern.vercel.app/our-story/',
+  name: 'About Finlern Oy',
+  description:
+    'Finlern Oy was founded in 2024 as a Finnish language school and now supports international students, families and employees with relocation, residency and integration services across Finland.',
+  mainEntity: { '@id': ORG_ID },
+  publisher: providerRef,
 }
 
 // Add type declaration for window.scrollAnimations
@@ -170,11 +140,11 @@ export default function OurStory() {
   return (
     <Layout>
       <SEO
-        title="Our Story"
-        description="Get to know Finlern’s mission to deliver Finnish language mastery, relocation consulting, cultural immersion, and professional networking for internationals in Finland."
-        canonical="https://finlern.vercel.app/our-story"
+        title="About Finlern: Relocation & Language Support"
+        description="Founded in 2024, Finlern Oy helps international students and families settle in Finland with relocation support, Finnish and English courses and violin lessons."
+        canonical="https://finlern.vercel.app/our-story/"
         keywords={storyKeywords}
-        structuredData={storyServiceSchema}
+        structuredData={[storyAboutPageSchema, relocationServiceSchema, breadcrumbs.ourStory]}
       />
 
       {/* Hero Section - Enhanced */}
@@ -246,7 +216,7 @@ export default function OurStory() {
                 </div>
                 
                 {/* Title */}
-                <h2 className="text-4xl md:text-6xl font-light text-gray-900 mb-8 tracking-tight leading-[0.9]">
+                <h2 className="text-[1.75rem] md:text-[2.125rem] lg:text-[2.75rem] font-light text-gray-900 mb-8 tracking-tight leading-[0.9]">
                   Our <span className="font-bold bg-gradient-to-r from-aurora-blue via-aurora-purple to-aurora-blue bg-clip-text text-transparent">Beginning</span>
                 </h2>
                 
@@ -297,8 +267,9 @@ export default function OurStory() {
                         <Image 
                           src="/images/our-story-founder.jpg" 
                           alt="Finlern Founder" 
-                        width={800} 
-                        height={1000} 
+                        width={800}
+                        height={1000}
+                        sizes="(min-width: 1024px) 592px, 512px"
                         className="w-full h-full object-cover object-center transform transition-transform duration-700 group-hover:scale-105"
                           style={{ objectFit: 'cover' }}
                           onError={(e) => {
@@ -360,7 +331,7 @@ export default function OurStory() {
         <div className="container mx-auto px-4 md:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl mx-auto text-center mb-16">
             <h2 
-              className="text-3xl md:text-4xl font-bold text-gray-900 mb-4"
+              className="text-[1.75rem] md:text-[2.125rem] font-bold text-gray-900 mb-4"
               data-aos="fade-up" 
               data-aos-delay="100"
             >
@@ -453,7 +424,7 @@ export default function OurStory() {
         <div className="container mx-auto px-4 md:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-16">
             <h2 
-              className="text-3xl md:text-4xl font-bold text-gray-900 mb-4"
+              className="text-[1.75rem] md:text-[2.125rem] font-bold text-gray-900 mb-4"
               data-aos="fade-up" 
               data-aos-delay="100"
             >
@@ -501,6 +472,7 @@ export default function OurStory() {
                       alt="Reeta"
                       width={160}
                       height={160}
+                      sizes="144px"
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 group-hover:rotate-3"
                       onError={(e) => {
                         const target = e.target as HTMLImageElement;
@@ -527,7 +499,7 @@ export default function OurStory() {
                   aria-label="Learn more about Reeta"
                 >
                   <span className="flex items-center justify-center">
-                    <span>Here you can know me better!</span>
+                    <span>Get to know me better!</span>
                     <svg className="w-5 h-5 ml-2 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                     </svg>
@@ -563,6 +535,7 @@ export default function OurStory() {
                       alt="Hamid Reza Ghorbani"
                       width={160}
                       height={160}
+                      sizes="144px"
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 group-hover:rotate-3"
                       onError={(e) => {
                         const target = e.target as HTMLImageElement;
@@ -589,7 +562,7 @@ export default function OurStory() {
                 aria-label="Learn more about Hamid Reza Ghorbani"
               >
                 <span className="flex items-center justify-center">
-                  <span>Here you can know me better!</span>
+                  <span>Get to know me better!</span>
                   <svg className="w-5 h-5 ml-2 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                   </svg>
@@ -625,6 +598,7 @@ export default function OurStory() {
                       alt="Amirhadi Borjian"
                       width={160}
                       height={160}
+                      sizes="144px"
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 group-hover:rotate-3"
                       onError={(e) => {
                         const target = e.target as HTMLImageElement;
@@ -651,7 +625,7 @@ export default function OurStory() {
                   aria-label="Learn more about Amirhadi Borjian"
                 >
                   <span className="flex items-center justify-center">
-                    <span>Here you can know me better!</span>
+                    <span>Get to know me better!</span>
                     <svg className="w-5 h-5 ml-2 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                     </svg>
@@ -687,6 +661,7 @@ export default function OurStory() {
                       alt="Saghar Kazemi"
                       width={160}
                       height={160}
+                      sizes="144px"
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 group-hover:rotate-3"
                       onError={(e) => {
                         const target = e.target as HTMLImageElement;
@@ -713,7 +688,7 @@ export default function OurStory() {
                   aria-label="Learn more about Saghar Kazemi"
                 >
                   <span className="flex items-center justify-center">
-                    <span>Here you can know me better!</span>
+                    <span>Get to know me better!</span>
                     <svg className="w-5 h-5 ml-2 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                     </svg>
@@ -749,6 +724,7 @@ export default function OurStory() {
                       alt="Soodabeh Sadeghi Mihan"
                       width={160}
                       height={160}
+                      sizes="144px"
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 group-hover:rotate-3"
                       onError={(e) => {
                         const target = e.target as HTMLImageElement;
@@ -775,7 +751,7 @@ export default function OurStory() {
                   aria-label="Learn more about Soodabeh Sadeghi Mihan"
                 >
                   <span className="flex items-center justify-center">
-                    <span>Here you can know me better!</span>
+                    <span>Get to know me better!</span>
                     <svg className="w-5 h-5 ml-2 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
@@ -840,7 +816,7 @@ export default function OurStory() {
             background-size: 50px 50px;
           }
 
-          .bmc-header h1 {
+          .bmc-header h2 {
             color: #0f172a;
             font-size: 42px;
             font-weight: 800;
@@ -1050,7 +1026,7 @@ export default function OurStory() {
               padding: 20px;
             }
 
-            .bmc-header h1 {
+            .bmc-header h2 {
               font-size: 28px;
             }
 
@@ -1064,7 +1040,7 @@ export default function OurStory() {
           {/* Section Header - SPECTACULAR */}
           <div className="text-center mb-16">
             <h2 
-              className="spectacular-title text-4xl md:text-6xl font-bold text-slate-900 mb-6"
+              className="spectacular-title text-[1.75rem] md:text-[2.125rem] lg:text-[2.75rem] font-bold text-slate-900 mb-6"
               data-aos="fade-up" 
               data-aos-delay="100"
             >
@@ -1086,9 +1062,9 @@ export default function OurStory() {
 
           <div className="bmc-container" data-aos="fade-up" data-aos-delay="300">
             <div className="bmc-header">
-              <h1>
+              <h2>
                 Finlern Oy – Business Model Canvas 2026
-              </h1>
+              </h2>
             </div>
           
           <div className="canvas-grid">
@@ -1102,9 +1078,9 @@ export default function OurStory() {
                 🏛️ <strong>Municipalities</strong><br />
                 🏢 <strong>Real Estates</strong><br />
                 🎭 <strong>Cultural Centers</strong><br />
-                🎓 <strong>HAMK University</strong><br />
+                🎓 <strong>Häme University of Applied Sciences</strong><br />
                 🌐 <strong>Social Media Influencers</strong><br />
-                🔧 <strong>NPE Oy</strong>
+                🔧 <strong>NPE Kulplan Oy</strong>
               </p>
             </div>
             
@@ -1150,7 +1126,7 @@ export default function OurStory() {
                 🔍 <strong>Transparent Communication</strong><br />
                 🗣️ <strong>Multilingual Service</strong><br />
                 💻 <strong>Online + In-Person Consulting</strong><br />
-                📞 <strong>24/7 Availability</strong>
+                📞 <strong>Mon–Sat Availability</strong>
               </p>
             </div>
             
@@ -1160,7 +1136,7 @@ export default function OurStory() {
               <div className="icon">🌍</div>
               <h3>Customer Segments</h3>
               <p>
-                🎯 <strong>International experts and students in Pirkanmaa and Kanta-Häme (Tampere, Valkeakoski, Hämeenlinna, Riihimäki, Lahti, Lappeenranta, Forssa, Jyväskylä, Espoo, Helsinki, Vantaa)</strong>
+                🎯 <strong>International experts and students across Finland (Tampere, Valkeakoski, Hämeenlinna, Riihimäki, Lahti, Lappeenranta, Forssa, Jyväskylä, Espoo, Helsinki, Vantaa)</strong>
               </p>
             </div>
             
@@ -1171,7 +1147,6 @@ export default function OurStory() {
               <h3>Channels</h3>
               <p>
                 🌐 <strong>Website (finlern.vercel.app)</strong><br />
-                📱 <strong>Finlern Mobile App</strong><br />
                 📱 <strong>Social Media Platforms</strong><br />
                 🤝 <strong>Strategic Partnerships</strong><br />
                 🎪 <strong>Community Events</strong><br />
@@ -1188,7 +1163,6 @@ export default function OurStory() {
               <p>
                 👨‍🏫 <strong>Qualified Teachers</strong><br />
                 🧠 <strong>Expert Consultants</strong><br />
-                📱 <strong>Finlern App Platform</strong><br />
                 🌐 <strong>Website & Digital Tools</strong><br />
                 🎨 <strong>Brand & Reputation</strong><br />
                 🤝 <strong>Partner Network</strong>
@@ -1258,7 +1232,7 @@ export default function OurStory() {
                 {/* Close button */}
                 <button 
                   onClick={closeTeamMemberPopup}
-                  className="absolute top-4 right-4 z-10 bg-white rounded-full p-2 shadow-md hover:shadow-lg transition-all duration-300 focus:outline-none"
+                  className="absolute top-4 right-4 z-10 bg-white rounded-full p-2 shadow-md hover:shadow-lg transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aurora-blue"
                   aria-label="Close popup"
                 >
                   <svg className="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1274,7 +1248,7 @@ export default function OurStory() {
                   {/* Content */}
                   <div className="px-8 py-10">
                     <div className="mb-8">
-                      <h3 className="text-2xl font-bold text-gray-900 mb-4 flex items-center">
+                      <h3 id="modal-title" className="text-2xl font-bold text-gray-900 mb-4 flex items-center">
                         <span className="bg-gradient-to-r from-aurora-blue to-aurora-purple bg-clip-text text-transparent">{getActiveMemberDetails()?.name}</span>
                         <span className="ml-3 h-px flex-grow bg-gradient-to-r from-aurora-blue/30 to-transparent"></span>
                       </h3>

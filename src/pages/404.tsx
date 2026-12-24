@@ -35,7 +35,7 @@ const Custom404 = () => {
       <SEO
         title="Page Not Found"
         description="The page you are looking for cannot be found on Finlern."
-        canonical="https://finlern.vercel.app/404"
+        canonical="https://finlern.vercel.app/404/"
         noindex
       />
       
@@ -82,7 +82,7 @@ const Custom404 = () => {
             data-aos-delay="300"
           >
             The page you're looking for seems to have wandered off like a 
-            student trying to pronounce "Lentokonesuihkuturbiinimoottoriapumekaanikkoaliupseerioppilas"
+            student trying to pronounce "Lentokonesuihkuturbiinimoottoriapumekaanikkoaliupseerioppilas".
           </p>
           
           <div 
